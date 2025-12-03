@@ -48,7 +48,7 @@
     "eslint-plugin-prettier": "^4.0.0",
     "eslint-plugin-react": "^7.31.11",
     "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-storybook": "^0.6.13",
+    "eslint-plugin-storybook": "^9.0.7",
     "express": "^4.17.3",
     "father-build": "1.22.5",
     "identity-obj-proxy": "^3.0.0",
