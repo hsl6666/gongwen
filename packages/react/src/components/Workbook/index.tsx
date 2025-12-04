@@ -59,6 +59,7 @@ export type WorkbookInstance = ReturnType<typeof generateAPIs>;
 type AdditionalProps = {
   onChange?: (data: SheetType[]) => void;
   onOp?: (op: Op[]) => void;
+  children?: React.ReactNode;
 };
 
 const triggerGroupValuesRefresh = (ctx: Context) => {
@@ -75,8 +76,10 @@ const concatProducer = (...producers: ((ctx: Context) => void)[]) => {
   };
 };
 
-const Workbook = React.forwardRef<WorkbookInstance, Settings & AdditionalProps>(
-  ({ onChange, onOp, data: originalData, ...props }, ref) => {
+const Workbook = React.forwardRef<
+  WorkbookInstance,
+  Settings & AdditionalProps
+>(({ onChange, onOp, data: originalData, children, ...props }, ref) => {
     const globalCache = useRef<GlobalCache>({ undoList: [], redoList: [] });
     const cellInput = useRef<HTMLDivElement>(null);
     const fxInput = useRef<HTMLDivElement>(null);
@@ -786,6 +789,8 @@ const Workbook = React.forwardRef<WorkbookInstance, Settings & AdditionalProps>(
               {mergedSettings.showFormulaBar && <FxEditor />}
             </div>
             <Sheet sheet={sheet} />
+            {children}
+            {/* <div><button>222</button></div> */}
             {mergedSettings.showSheetTabs && <SheetTab />}
             <ContextMenu />
             <FilterMenu />
